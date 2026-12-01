@@ -1,0 +1,24 @@
+ cat s3-terraform-policy.json 
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketVersioning"
+      ],
+      "Resource": "arn:aws:s3:::terraform-state-680406774513-ap-south-1"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::terraform-state-680406774513-ap-south-1/*"
+    }
+  ]
+}
+root@ip-172-31-13-70:~/terraform-hands-on/04-remote-state-backends#
